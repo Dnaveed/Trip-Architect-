@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart - Trip Architect</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./index.css">
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="./index.html"><i class="fas fa-plane-departure me-2"></i>Trip Architect</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="./registerbs.html">Register</a></li>
+            <li class="nav-item"><a class="nav-link" href="./loginbs.html">Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="./packages.html">Packages</a></li>
+            <li class="nav-item"><a class="nav-link active" href="./co.html"><i class="fas fa-shopping-cart"></i></a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+      <div class="container">
+        <div class="cart-container">
+          <h2 class="cart-title"><i class="fas fa-shopping-cart me-2"></i>Your Travel Cart</h2>
+          
+          <div id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+            <div class="cart-empty" id="emptyCart">
+              <i class="fas fa-shopping-basket mb-3"></i>
+              <h3>Your cart is empty</h3>
+              <p>Looks like you haven't added any travel packages yet.</p>
+              <a href="./packages.html" class="btn btn-primary mt-3">
+                <i class="fas fa-search me-2"></i>Browse Packages
+              </a>
+            </div>
+          </div>
+
+          <div class="cart-summary" id="cartSummary" style="display: none;">
+            <h3>Order Summary</h3>
+            <div class="summary-details">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">$0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Tax (10%)</span>
+                <span id="tax">$0.00</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <span id="total">$0.00</span>
+          </div>
+          </div>
+
+            <!-- Payment Options Section -->
+            <div class="payment-options">
+              <h3>Select Payment Method</h3>
+              <div class="payment-methods">
+                <div class="payment-method" onclick="selectPaymentMethod('upi')">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/UPI-Logo-vector.svg/1200px-UPI-Logo-vector.svg.png" alt="UPI" style="height: 40px; object-fit: contain;">
+                  <span class="payment-method-label">UPI</span>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod('netbanking')">
+                  <img src="https://cdn-icons-png.flaticon.com/512/6963/6963703.png" alt="Net Banking" style="height: 40px; object-fit: contain;">
+                  <span class="payment-method-label">Net Banking</span>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod('card')">
+                  <img src="https://cdn-icons-png.flaticon.com/512/179/179457.png" alt="Card" style="height: 40px; object-fit: contain;">
+                  <span class="payment-method-label">Card</span>
+                </div>
+              </div>
+
+              <!-- UPI Section -->
+              <div id="upiSection" class="upi-section" style="display: none;">
+                <h4>Select UPI App</h4>
+                <div class="upi-options">
+                  <div class="upi-option">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Google_Pay_Logo.svg/2560px-Google_Pay_Logo.svg.png" alt="Google Pay" style="height: 30px; object-fit: contain;">
+                  </div>
+                  <div class="upi-option">
+                    <img src="https://download.logo.wine/logo/PhonePe/PhonePe-Logo.wine.png" alt="PhonePe" style="height: 30px; object-fit: contain;">
+                  </div>
+                  <div class="upi-option">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Paytm_Logo_%28standalone%29.svg/2560px-Paytm_Logo_%28standalone%29.svg.png" alt="Paytm" style="height: 30px; object-fit: contain;">
+                  </div>
+                  <div class="upi-option">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/BHIM_UPI_Logo.svg/1200px-BHIM_UPI_Logo.svg.png" alt="BHIM" style="height: 30px; object-fit: contain;">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Net Banking Section -->
+              <div id="netbankingSection" class="netbanking-section" style="display: none;">
+                <h4>Select Bank</h4>
+                <div class="bank-list">
+                  <div class="bank-option">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/SBI-logo.svg/2048px-SBI-logo.svg.png" alt="SBI" style="height: 24px; object-fit: contain;">
+                    <span class="bank-name">State Bank of India</span>
+                  </div>
+                  <div class="bank-option">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/HDFC_Bank_Logo.svg/2560px-HDFC_Bank_Logo.svg.png" alt="HDFC" style="height: 24px; object-fit: contain;">
+                    <span class="bank-name">HDFC Bank</span>
+                  </div>
+                  <div class="bank-option">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/ICICI_Bank_Logo.svg/2560px-ICICI_Bank_Logo.svg.png" alt="ICICI" style="height: 24px; object-fit: contain;">
+                    <span class="bank-name">ICICI Bank</span>
+                  </div>
+                  <div class="bank-option">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Axis_Bank_logo.svg/2560px-Axis_Bank_logo.svg.png" alt="Axis" style="height: 24px; object-fit: contain;">
+                    <span class="bank-name">Axis Bank</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button class="checkout-btn btn btn-primary w-100">
+              <i class="fas fa-lock me-2"></i>Proceed to Checkout
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Template for cart items -->
+    <template id="cartItemTemplate">
+      <div class="cart-item">
+        <div class="item-image">
+          <img src="" alt="Package Image">
+        </div>
+        <div class="item-details">
+          <h4 class="item-title"></h4>
+          <p class="item-description"></p>
+          <div class="item-meta">
+            <span class="item-duration"><i class="fas fa-clock me-1"></i><span class="duration-text"></span></span>
+            <span class="item-location"><i class="fas fa-map-marker-alt me-1"></i><span class="location-text"></span></span>
+          </div>
+        </div>
+        <div class="item-price">
+          <span class="price-amount"></span>
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-outline-danger remove-item">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+        </div>
+      </div>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Sample cart data (in a real app, this would come from a database or localStorage)
+      const cartItems = [
+        {
+          id: 1,
+          title: "Paris City Explorer",
+          description: "3-day guided tour of Paris with hotel accommodation",
+          image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+          price: 899.99,
+          duration: "3 Days",
+          location: "Paris, France"
+        },
+        {
+          id: 2,
+          title: "Tokyo Adventure",
+          description: "5-day cultural experience in Tokyo with traditional activities",
+          image: "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+          price: 1299.99,
+          duration: "5 Days",
+          location: "Tokyo, Japan"
+        }
+      ];
+
+      // DOM elements
+      const cartItemsContainer = document.getElementById('cartItems');
+      const emptyCart = document.getElementById('emptyCart');
+      const cartSummary = document.getElementById('cartSummary');
+      const subtotalElement = document.getElementById('subtotal');
+      const taxElement = document.getElementById('tax');
+      const totalElement = document.getElementById('total');
+      const itemTemplate = document.getElementById('cartItemTemplate');
+      
+      // Payment method elements
+      const paymentMethods = document.querySelectorAll('.payment-method');
+      const paymentForms = document.querySelectorAll('.payment-form');
+
+      // Initialize cart
+      function initCart() {
+        if (cartItems.length === 0) {
+          emptyCart.style.display = 'flex';
+          cartSummary.style.display = 'none';
+        } else {
+          emptyCart.style.display = 'none';
+          cartSummary.style.display = 'block';
+          renderCartItems();
+          updateSummary();
+        }
+      }
+
+      // Render cart items
+      function renderCartItems() {
+        // Clear existing items
+        const existingItems = document.querySelectorAll('.cart-item');
+        existingItems.forEach(item => item.remove());
+
+        // Add items from cart
+        cartItems.forEach(item => {
+          const itemElement = document.importNode(itemTemplate.content, true);
+          
+          // Set item data
+          itemElement.querySelector('img').src = item.image;
+          itemElement.querySelector('img').alt = item.title;
+          itemElement.querySelector('.item-title').textContent = item.title;
+          itemElement.querySelector('.item-description').textContent = item.description;
+          itemElement.querySelector('.duration-text').textContent = item.duration;
+          itemElement.querySelector('.location-text').textContent = item.location;
+          itemElement.querySelector('.price-amount').textContent = `$${item.price.toFixed(2)}`;
+          
+          // Add remove event listener
+          const removeButton = itemElement.querySelector('.remove-item');
+          removeButton.addEventListener('click', () => removeItem(item.id));
+          
+          // Add to container
+          cartItemsContainer.appendChild(itemElement);
+        });
+      }
+
+      // Remove item from cart
+      function removeItem(id) {
+        const index = cartItems.findIndex(item => item.id === id);
+        if (index !== -1) {
+          cartItems.splice(index, 1);
+          renderCartItems();
+          updateSummary();
+          
+          if (cartItems.length === 0) {
+            emptyCart.style.display = 'flex';
+            cartSummary.style.display = 'none';
+          }
+        }
+      }
+
+      // Update order summary
+      function updateSummary() {
+        const subtotal = cartItems.reduce((sum, item) => sum + item.price, 0);
+        const tax = subtotal * 0.1; // 10% tax
+        const total = subtotal + tax;
+        
+        subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+        taxElement.textContent = `$${tax.toFixed(2)}`;
+        totalElement.textContent = `$${total.toFixed(2)}`;
+      }
+      
+      // Handle payment method selection
+      function selectPaymentMethod(method) {
+        // Hide all sections first
+        document.getElementById('upiSection').style.display = 'none';
+        document.getElementById('netbankingSection').style.display = 'none';
+        
+        // Remove active class from all payment methods
+        document.querySelectorAll('.payment-method').forEach(el => {
+          el.classList.remove('active');
+        });
+        
+        // Show selected section and add active class
+        if (method === 'upi') {
+          document.getElementById('upiSection').style.display = 'block';
+        } else if (method === 'netbanking') {
+          document.getElementById('netbankingSection').style.display = 'block';
+        }
+        
+        // Add active class to selected payment method
+        event.currentTarget.classList.add('active');
+      }
+      
+      // Format card number with spaces
+      function formatCardNumber(input) {
+        let value = input.value.replace(/\D/g, '');
+        let formattedValue = '';
+        
+        for (let i = 0; i < value.length; i++) {
+          if (i > 0 && i % 4 === 0) {
+            formattedValue += ' ';
+          }
+          formattedValue += value[i];
+        }
+        
+        input.value = formattedValue;
+      }
+      
+      // Format expiry date
+      function formatExpiryDate(input) {
+        let value = input.value.replace(/\D/g, '');
+        
+        if (value.length >= 2) {
+          value = value.substring(0, 2) + '/' + value.substring(2);
+        }
+        
+        input.value = value;
+      }
+      
+      // Initialize formatters
+      function initFormatters() {
+        const cardNumberInput = document.getElementById('card-number');
+        const expiryInput = document.getElementById('card-expiry');
+        
+        if (cardNumberInput) {
+          cardNumberInput.addEventListener('input', () => formatCardNumber(cardNumberInput));
+        }
+        
+        if (expiryInput) {
+          expiryInput.addEventListener('input', () => formatExpiryDate(expiryInput));
+        }
+      }
+      
+      // Initialize tooltips
+      function initTooltips() {
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+          return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+      }
+
+      // Initialize cart on page load
+      document.addEventListener('DOMContentLoaded', () => {
+        initCart();
+        initFormatters();
+        initTooltips();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-image: url(https://img.freepik.com/free-vector/flat-design-travel-background_23-2149193475.jpg?t=st=1738683685~exp=1738687285~hmac=d59371bc09b79a5c333dc68fbae7e3e282e11307940d1ccbb6225180426fcaf8&w=826);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+
